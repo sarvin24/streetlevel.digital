@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streetlevel Digital</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --text: #ffffff;
+    --muted: #d1d1d1;
+    --dark: #0f0f0f;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #000;
+    color: var(--text);
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    background: url("bg (2).jpg") center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+.hero-content {
+    position: relative;
+    max-width: 700px;
+    padding: 2rem;
+    animation: fadeIn 1.2s ease forwards;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.hero p {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+}
+
+/* SERVICES */
+.services {
+    background: #ffffff;
+    color: #0f0f0f;
+    padding: 6rem 2rem;
+}
+
+.services h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 4rem;
+}
+
+.services-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+/* SERVICE CARD (SMALL–MEDIUM + BORDER HOVER) */
+.service-card {
+    position: relative;
+    border: 1px solid #eaeaea;
+    padding: 1.8rem 1.6rem;
+    border-radius: 14px;
+    transition: transform 0.25s ease;
+    overflow: hidden;
+    max-width: 320px;
+    margin: auto;
+}
+
+.service-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    border: 1px solid #0f0f0f;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.service-card:hover::after {
+    transform: scaleX(1);
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+}
+
+.service-icon {
+    margin-bottom: 1.2rem;
+}
+
+.service-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.service-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+}
+
+.service-card p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.service-price {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* FEATURED CARD */
+.featured {
+    background: #0f0f0f;
+    color: #ffffff;
+}
+
+.featured p {
+    color: #cfcfcf;
+}
+
+.featured::after {
+    border-color: #ffffff;
+}
+
+.featured .service-icon {
+    color: #ffffff;
+}
+
+/* FOOTER */
+footer {
+    background: #ffffff;
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid #eaeaea;
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    border-radius: 50px;
+    padding: 12px 18px;
+    text-decoration: none;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.whatsapp svg {
+    width: 22px;
+    height: 22px;
+}
+
+.whatsapp span {
+    max-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: max-width 0.3s ease;
+}
+
+.whatsapp:hover span {
+    max-width: 160px;
+}
+
+.whatsapp:hover {
+    transform: translateY(-4px);
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Streetlevel Digital</h1>
+        <p>Helping local businesses grow with clean, modern digital solutions.</p>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+    <h2>Services</h2>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"
+                          stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="12" cy="10" r="2.5"
+                            stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <h3 class="service-title">Google Maps Optimization</h3>
+            <p>Rank higher. Get more calls.</p>
+            <p class="service-price">RM 200 / one-time</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4" width="18" height="16" rx="2"
+                          stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="3" y1="8" x2="21" y2="8"
+                          stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <h3 class="service-title">Business Website</h3>
+            <p>Fast, minimal, conversion-focused.</p>
+            <p class="service-price">RM 250 / one-time</p>
+        </div>
+
+        <div class="service-card featured">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 14l-1 5 5-1 9-9a4 4 0 0 0-4-4l-9 9z"
+                          stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="15" cy="9" r="1.5"
+                            stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <h3 class="service-title">Growth Bundle</h3>
+            <p>Website + Maps optimization.</p>
+            <p class="service-price">RM 400 / one-time</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Streetlevel Digital</p>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/0174091954" target="_blank">
+    <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 3C9.4 3 4 8.1 4 14.5c0 2.4.8 4.7 2.2 6.6L4 29l8.2-2.1c1.8 1 3.9 1.6 6 1.6
+        6.6 0 12-5.1 12-11.5S22.6 3 16 3z"
+        stroke="white" stroke-width="1.5"/>
+        <path d="M12.8 11.5c.3-.7.6-.7 1-.7h.8c.3 0 .7.1.9.6l1.1 2.6c.1.3.1.6-.1.9l-.6.7
+        c-.2.2-.4.5-.2.8.3.6 1.3 2.1 2.8 3 .9.5 1.6.8 2.1.9.4.1.7.1.9-.1l1.2-1.4
+        c.3-.3.6-.3.9-.2l2.4 1.1c.3.1.5.5.4.8-.3 1-1.4 2-2.2 2.3-.6.2-1.4.4-3.2-.3"
+        fill="white"/>
+    </svg>
+    <span>Chat on WhatsApp</span>
+</a>
+
+</body>
+</html>
